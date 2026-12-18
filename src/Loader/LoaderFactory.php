@@ -12,6 +12,7 @@
 namespace BrightNucleus\Config\Loader;
 
 use BrightNucleus\Config\Exception\FailedToLoadConfigException;
+use BrightNucleus\Config\Message;
 use Exception;
 
 /**
@@ -68,7 +69,7 @@ class LoaderFactory
 
         throw new FailedToLoadConfigException(
             sprintf(
-                _('Could not find a suitable loader for URI "%1$s".'),
+                Message::gettext('Could not find a suitable loader for URI "%1$s".', __NAMESPACE__),
                 $uri
             )
         );
@@ -97,7 +98,7 @@ class LoaderFactory
         } catch (Exception $exception) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('Could not instantiate the requested loader class "%1$s".'),
+                    Message::gettext('Could not instantiate the requested loader class "%1$s".', __NAMESPACE__),
                     $loaderClass
                 )
             );

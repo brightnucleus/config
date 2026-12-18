@@ -12,6 +12,7 @@
 namespace BrightNucleus\Config\Loader;
 
 use BrightNucleus\Config\Exception\FailedToLoadConfigException;
+use BrightNucleus\Config\Message;
 use Exception;
 
 /**
@@ -36,9 +37,7 @@ class PHPLoader extends AbstractLoader
      */
     public static function canLoad($uri)
     {
-        $path = pathinfo($uri);
-
-        return 'php' === mb_strtolower($path['extension']);
+        return 'php' === strtolower(pathinfo($uri, PATHINFO_EXTENSION));
     }
 
     /**
@@ -53,25 +52,34 @@ class PHPLoader extends AbstractLoader
      */
     protected function loadUri($uri)
     {
+        // Restore the caller's buffer even if the included file throws.
+        $level = ob_get_level();
+        ob_start();
         try {
-            // Try to load the file through PHP's include().
-            // Make sure we don't accidentally create output.
-            ob_start();
-            $data = include($uri);
-            ob_end_clean();
-
-            return $data;
+            return $this->includeFile($uri);
         } catch (Exception $exception) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('Could not include PHP config file "%1$s". Reason: "%2$s".'),
+                    Message::gettext('Could not include PHP config file "%1$s". Reason: "%2$s".', __NAMESPACE__),
                     $uri,
                     $exception->getMessage()
                 ),
                 $exception->getCode(),
                 $exception
             );
+        } finally {
+            while (ob_get_level() > $level) {
+                if (! ob_end_clean()) {
+                    break;
+                }
+            }
         }
+    }
+
+    // Keep variables set by the file out of the buffer cleanup scope.
+    private function includeFile($uri)
+    {
+        return include $uri;
     }
 
     /**
@@ -89,7 +97,10 @@ class PHPLoader extends AbstractLoader
         if (! is_readable($uri)) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('The requested PHP config file "%1$s" does not exist or is not readable.'),
+                    Message::gettext(
+                        'The requested PHP config file "%1$s" does not exist or is not readable.',
+                        __NAMESPACE__
+                    ),
                     $uri
                 )
             );

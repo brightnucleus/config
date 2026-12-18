@@ -12,6 +12,7 @@
 namespace BrightNucleus\Config\Loader;
 
 use BrightNucleus\Config\Exception\FailedToLoadConfigException;
+use BrightNucleus\Config\Message;
 use Exception;
 
 /**
@@ -45,7 +46,7 @@ abstract class AbstractLoader implements LoaderInterface
         } catch (Exception $exception) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('Could not load resource located at "%1$s". Reason: "%2$s".'),
+                    Message::gettext('Could not load resource located at "%1$s". Reason: "%2$s".', __NAMESPACE__),
                     $uri,
                     $exception->getMessage()
                 ),

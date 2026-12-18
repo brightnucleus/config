@@ -181,7 +181,7 @@ class ConfigFactory
             try {
                 $file = array_pop($files);
 
-                if (! is_readable($file)) {
+                if (null === $file || ! is_readable($file)) {
                     continue;
                 }
 

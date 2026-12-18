@@ -12,6 +12,7 @@
 namespace BrightNucleus\Config\Loader;
 
 use BrightNucleus\Config\Exception\FailedToLoadConfigException;
+use BrightNucleus\Config\Message;
 use Exception;
 
 /**
@@ -36,9 +37,7 @@ class JSONLoader extends AbstractLoader
      */
     public static function canLoad($uri)
     {
-        $path = pathinfo($uri);
-
-        return 'json' === mb_strtolower($path['extension']);
+        return 'json' === strtolower(pathinfo($uri, PATHINFO_EXTENSION));
     }
 
     /**
@@ -53,22 +52,21 @@ class JSONLoader extends AbstractLoader
      */
     protected function loadUri($uri)
     {
+        ob_start();
         try {
-            ob_start();
-            $data = json_decode(file_get_contents($uri), true);
-            ob_end_clean();
-
-            return (array)$data;
+            return (array)json_decode(file_get_contents($uri), true);
         } catch (Exception $exception) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('Could not include JSON config file "%1$s". Reason: "%2$s".'),
+                    Message::gettext('Could not include JSON config file "%1$s". Reason: "%2$s".', __NAMESPACE__),
                     $uri,
                     $exception->getMessage()
                 ),
                 $exception->getCode(),
                 $exception
             );
+        } finally {
+            ob_end_clean();
         }
     }
 
@@ -87,7 +85,10 @@ class JSONLoader extends AbstractLoader
         if (! is_readable($uri)) {
             throw new FailedToLoadConfigException(
                 sprintf(
-                    _('The requested JSON config file "%1$s" does not exist or is not readable.'),
+                    Message::gettext(
+                        'The requested JSON config file "%1$s" does not exist or is not readable.',
+                        __NAMESPACE__
+                    ),
                     $uri
                 )
             );

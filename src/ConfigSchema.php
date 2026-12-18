@@ -51,7 +51,7 @@ class ConfigSchema extends AbstractConfigSchema
         if (! is_array($schema)) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Invalid schema source: %1$s'),
+                    Message::gettext('Invalid schema source: %1$s'),
                     print_r($schema, true)
                 )
             );

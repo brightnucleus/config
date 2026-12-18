@@ -85,7 +85,7 @@ class Config extends AbstractConfig
         if (! (is_string($config) || is_array($config))) {
             throw new InvalidConfigurationSourceException(
                 sprintf(
-                    _('Invalid configuration source: %1$s'),
+                    Message::gettext('Invalid configuration source: %1$s'),
                     print_r($config, true)
                 )
             );
@@ -104,7 +104,7 @@ class Config extends AbstractConfig
         } catch (Exception $exception) {
             throw new FailedToInstantiateParentException(
                 sprintf(
-                    _('Could not instantiate the configuration through its parent. Reason: %1$s'),
+                    Message::gettext('Could not instantiate the configuration through its parent. Reason: %1$s'),
                     $exception->getMessage()
                 )
             );
@@ -114,7 +114,7 @@ class Config extends AbstractConfig
         if (! $this->isValid()) {
             throw new InvalidConfigException(
                 sprintf(
-                    _('ConfigInterface file is not valid: %1$s'),
+                    Message::gettext('ConfigInterface file is not valid: %1$s'),
                     print_r($config, true)
                 )
             );
@@ -162,7 +162,7 @@ class Config extends AbstractConfig
         } catch (Exception $exception) {
             throw new FailedToResolveConfigException(
                 sprintf(
-                    _('Error while resolving config options: %1$s'),
+                    Message::gettext('Error while resolving config options: %1$s'),
                     $exception->getMessage()
                 )
             );
@@ -208,7 +208,7 @@ class Config extends AbstractConfig
         } catch (Exception $exception) {
             throw new FailedToResolveConfigException(
                 sprintf(
-                    _('Error while processing config options: %1$s'),
+                    Message::gettext('Error while processing config options: %1$s'),
                     $exception->getMessage()
                 )
             );

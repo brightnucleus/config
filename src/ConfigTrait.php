@@ -54,7 +54,7 @@ trait ConfigTrait
             } catch (Exception $exception) {
                 throw new FailedToProcessConfigException(
                     sprintf(
-                        _('Could not process the config with the arguments "%1$s".'),
+                        Message::gettext('Could not process the config with the arguments "%1$s".'),
                         print_r(func_get_args(), true)
                     )
                 );

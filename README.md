@@ -42,6 +42,10 @@ The best way to use this component is through Composer:
 composer require brightnucleus/config
 ```
 
+Config requires PHP 8.0 or later. PHP and JSON loading work without mbstring.
+Gettext is optional. If no application or gettext translator is available,
+exceptions use the English messages.
+
 ## Basic Usage
 
 A class that wants to be configurable should accept a `ConfigInterface` in its constructor, so that the Config can be injected. The surrounding code then should inject an instance of an object (for example the generic `Config` that is provided with this component). This way, the class that accepts the Config can be written in a 100% reusable way, while all project-specific stuff will be injected through the Config.
@@ -65,6 +69,11 @@ If your keys are nested, you can provide multiple levels of keys in one request.
 You can freely mix-and-match these two approaches as you like.
 
 The default delimiters are: `/`, `\` and `.`. You can choose different delimiters by passing an array of delimiters as a fourth argument to the `Config`s constructor.
+
+Use array access such as `$config['app.name']` for a literal top-level key.
+For a nested map, `$config->getKey('countries')['Virgin Islands, U.S.']`
+keeps the periods in the country name. You can also pass `'/'` as the fourth
+constructor argument to split only on slashes.
 
 ### Example - Configuration File
 
@@ -119,7 +128,7 @@ class Example {
 		$key = 'test_key';
 
 		return sprintf(
-		_( 'The value of the config key "$1%s" is "$2%s".'),
+			'The value of the config key "%1$s" is "%2$s".',
 			$key,
 			$this->getConfigKey( $key )
 		);
@@ -133,7 +142,11 @@ You can combine all of your configurations into 1 single file and only pass "Sub
 
 To create a new instance of a `ConfigInterface`, you should use the `ConfigFactory`. The basic method `ConfigFactory::create()` can take either an array of values, or one or more file names (with absolute paths) as strings.
 
-If you provide a comma-separated list of file names, they are processed consecutively until the first one could be loaded successfully.
+For fallback, `ConfigFactory::createFromFile($first, $second)` tries the first
+path first. Both `createFromFile([$first, $second])` and
+`ConfigFactory::create($first, $second)` try the last path first. A single
+array passed to `create()` is configuration data. Missing files are skipped.
+When no file loads, the factory returns an empty config.
 
 There's a convenience function `ConfigFactory::createSubConfig()` to immediately fetch a sub-config from a loaded config file. This allows you to quickly bypass the vendor/package prefixes and only pass in the relevant data into the new object.
 
@@ -181,7 +194,7 @@ class Example {
 	 * @param ConfigInterface|null $config Optional. Config to parametrize the object.
 	 * @throws RuntimeException If the Config could not be parsed correctly.
 	 */
-	public function __construct( ConfigInterface $config = null ) {
+	public function __construct( ?ConfigInterface $config = null ) {
 
 	    // We either process the $config that was injected or fetch a default one.
 		$this->processConfig( $config ?: $this->fetchDefaultConfig() );
@@ -232,7 +245,7 @@ function init() {
 	$configFile   = __DIR__ . '/config/example_settings.php';
 	$overrideFile = __DIR__ . '/config/override_settings.php';
 	$config       = ConfigFactory::merge($configFile, $overrideFile);
-	$example      = new Example( $config );
+	$example      = new Example( $config->getSubConfig( __NAMESPACE__ ) );
 
 	// Outputs:
 	// Both files will be loaded, but values from the second override the first.
@@ -243,21 +256,50 @@ function init() {
 
 ## Config Formats
 
-The Bright Nucleus Config component can be extended to load a multitude of different file formats. The base package includes a very minimal `PHPLoader` class. It can load basic PHP files that just `return` an array.
+PHP files should return an array. JSON files are decoded as associative arrays.
+The built-in loaders recognize both extensions regardless of case. The factory
+caches loaded data by path. `new Config($path)` reads the file again and throws
+`FailedToLoadConfigException` for an unreadable or unsupported file.
 
-Additional packages that add other formats like JSON or YAML are planned and will be released soon.
+Malformed JSON still yields an empty array, which counts as a loaded file
+during fallback. For strict JSON parsing, read the file explicitly and use
+`json_decode($json, true, 512, JSON_THROW_ON_ERROR)` before passing the array
+to `ConfigFactory::createFromArray()`. PHP syntax errors propagate as `ParseError`.
 
-Custom loaders are lazily instantiated only when needed.
+Additional loaders registered through `LoaderFactory::registerLoader()` are
+instantiated only when needed.
 
 ## Advanced Usage
 
 ### Configuration Schema
 
-> TODO
+```PHP
+use BrightNucleus\Config\Config;
+use BrightNucleus\Config\ConfigSchema;
+
+$schema = new ConfigSchema([
+    'name' => ['required' => true],
+    'db' => ['default' => ['host' => 'localhost']],
+    'label' => [],
+]);
+$config = new Config(['name' => 'demo'], $schema);
+echo $config->getKey('db.host'); // localhost
+```
+
+A nonempty schema defines the allowed top-level keys. A supplied array replaces
+the entire default for that key. Nested fields, types and validation callbacks
+are outside the schema rules.
+
+The Composer constraint allows Symfony OptionsResolver 2.8 and later for existing
+PHP 8.0 installations. On PHP 8.1 and later, use a current compatible release.
+Versions 2.8 and 3.4 can emit `ArrayAccess` deprecations, which error handlers
+may turn into exceptions.
 
 ### Configuration Validation
 
-> TODO
+Pass a `ConfigValidatorInterface` as the third constructor argument to check
+the resolved configuration. Returning `false` from `isValid()` causes
+`InvalidConfigException`.
 
 ### Custom Implementations
 

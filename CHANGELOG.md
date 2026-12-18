@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+### Fixed
+- Load on PHP 8.0 and preserve the native ArrayObject serialization format.
+- Keep translated errors when available and throw the documented exceptions without gettext.
+- Recognize PHP and JSON paths without mbstring and reject missing extensions without a warning.
+- Restore output buffers on loader failures and skip null paths during merges.
+- Treat paths below a scalar or null as missing keys instead of raising a TypeError.
+
 ## [0.4.12] - 2019-10-16
 ### Fixed
 - Correct invalid Composer configuration.

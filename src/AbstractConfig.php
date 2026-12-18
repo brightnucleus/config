@@ -55,6 +55,17 @@ abstract class AbstractConfig extends ArrayObject implements ConfigInterface
         }
     }
 
+    // PHP 8.0's ArrayObject lacks the return types required by ConfigInterface.
+    public function __serialize(): array
+    {
+        return parent::__serialize();
+    }
+
+    public function __unserialize(array $data): void
+    {
+        parent::__unserialize($data);
+    }
+
     /**
      * Get the value of a specific key.
      *
@@ -97,12 +108,10 @@ abstract class AbstractConfig extends ArrayObject implements ConfigInterface
     public function hasKey($_)
     {
         try {
-            $keys = array_reverse($this->getKeyArguments(func_get_args()));
-
+            $keys = $this->getKeyArguments(func_get_args());
             $array = $this->getArrayCopy();
-            while (count($keys) > 0) {
-                $key = array_pop($keys);
-                if (! array_key_exists($key, $array)) {
+            foreach ($keys as $key) {
+                if (! is_array($array) || ! array_key_exists($key, $array)) {
                     return false;
                 }
                 $array = $array[$key];
@@ -174,7 +183,7 @@ abstract class AbstractConfig extends ArrayObject implements ConfigInterface
         if (! $this->hasKey($keys)) {
             throw new KeyNotFoundException(
                 sprintf(
-                    _('The configuration key %1$s does not exist.'),
+                    Message::gettext('The configuration key %1$s does not exist.'),
                     implode('->', $keys)
                 )
             );
