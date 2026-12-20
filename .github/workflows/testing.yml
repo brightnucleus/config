@@ -3,14 +3,19 @@ name: Testing
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - master
-  schedule:
-    - cron:  '17 1 * * *' # Run every day on a seemingly random time.
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    uses: brightnucleus/.github/.github/workflows/reusable-testing.yml@main
+    uses: brightnucleus/.github/.github/workflows/reusable-testing-v2.yml@0619e55e10e7c547b85cbec0c8e7366996242ea2
     with:
-        minimum-php: '8.0'
+      minimum-php: '8.0'
+      minimum-tests: 55
+      coverage-php: '8.3'
+      extensions: gettext
+      test-tools: |
+        phpunit/phpunit:^9.6
