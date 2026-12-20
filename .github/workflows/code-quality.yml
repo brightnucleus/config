@@ -1,12 +1,14 @@
-name: Code Quality Checks
+name: Code quality
 
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  code-quality:
-    uses: brightnucleus/.github/.github/workflows/reusable-code-quality.yml@main
+  quality:
+    uses: brightnucleus/.github/.github/workflows/reusable-code-quality-v2.yml@87fff0aa6dac3be4d91b55ca2d10bfeb5edddeb6

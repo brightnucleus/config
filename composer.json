@@ -42,8 +42,8 @@
       "@test"
     ],
     "upload-coverage": "vendor/bin/coveralls -v --coverage_clover clover.xml",
-    "cs-check": "vendor/bin/phpcs -ps --colors",
-    "cs-fix": "vendor/bin/phpcbf -ps --colors",
+    "cs-check": "bash tools/quality",
+    "cs-fix": "bash tools/quality --fix",
     "test": "vendor/bin/phpunit --colors",
     "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml",
     "license-check": "vendor/bin/docheader --ansi check src/"
