@@ -16,6 +16,10 @@ use org\bovigo\vfs\vfsStreamFile;
  * @covers \BrightNucleus\Config\Loader\JSONLoader
  * @covers \BrightNucleus\Config\Loader\PHPLoader
  * @covers \BrightNucleus\Config\Loader\LoaderFactory
+ *
+ * @uses \BrightNucleus\Config\AbstractConfig
+ * @uses \BrightNucleus\Config\Config
+ * @uses \BrightNucleus\Config\Message
  */
 final class LoaderTest extends TestCase
 {

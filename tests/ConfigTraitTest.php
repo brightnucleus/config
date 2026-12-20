@@ -14,6 +14,13 @@ namespace BrightNucleus\Config\Tests;
 use BrightNucleus\Config\Config;
 use BrightNucleus\Config\ConfigTrait;
 
+/**
+ * @uses \BrightNucleus\Config\AbstractConfig
+ * @uses \BrightNucleus\Config\Config
+ * @uses \BrightNucleus\Config\ConfigFactory
+ * @uses \BrightNucleus\Config\ConfigTrait
+ * @uses \BrightNucleus\Config\Message
+ */
 class ConfigTraitTest extends TestCase
 {
 

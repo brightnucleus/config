@@ -13,6 +13,9 @@ use BrightNucleus\Config\Exception\KeyNotFoundException;
  * @covers \BrightNucleus\Config\AbstractConfig
  * @covers \BrightNucleus\Config\Config
  * @covers \BrightNucleus\Config\ConfigSchema
+ *
+ * @uses \BrightNucleus\Config\AbstractConfigSchema
+ * @uses \BrightNucleus\Config\Message
  */
 final class CompatibilityTest extends TestCase
 {

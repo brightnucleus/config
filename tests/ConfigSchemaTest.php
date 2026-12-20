@@ -14,6 +14,16 @@ namespace BrightNucleus\Config\Tests;
 use BrightNucleus\Config\Config;
 use BrightNucleus\Config\ConfigSchema;
 
+/**
+ * @uses \BrightNucleus\Config\AbstractConfig
+ * @uses \BrightNucleus\Config\Config
+ * @uses \BrightNucleus\Config\ConfigSchema
+ * @uses \BrightNucleus\Config\Loader
+ * @uses \BrightNucleus\Config\Loader\AbstractLoader
+ * @uses \BrightNucleus\Config\Loader\LoaderFactory
+ * @uses \BrightNucleus\Config\Loader\PHPLoader
+ * @uses \BrightNucleus\Config\Message
+ */
 class ConfigSchemaTest extends TestCase
 {
 

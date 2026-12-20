@@ -21,6 +21,14 @@ use org\bovigo\vfs\vfsStream;
  *
  * @package BrightNucleus\Config
  * @author  Alain Schlesser <alain.schlesser@gmail.com>
+ *
+ * @uses \BrightNucleus\Config\AbstractConfig
+ * @uses \BrightNucleus\Config\Config
+ * @uses \BrightNucleus\Config\ConfigFactory
+ * @uses \BrightNucleus\Config\Loader
+ * @uses \BrightNucleus\Config\Loader\AbstractLoader
+ * @uses \BrightNucleus\Config\Loader\LoaderFactory
+ * @uses \BrightNucleus\Config\Loader\PHPLoader
  */
 class ConfigFactoryTest extends TestCase
 {

@@ -21,6 +21,17 @@ use BrightNucleus\Config\ConfigSchema;
  *
  * @package BrightNucleus\Config
  * @author  Alain Schlesser <alain.schlesser@gmail.com>
+ *
+ * @uses \BrightNucleus\Config\AbstractConfig
+ * @uses \BrightNucleus\Config\AbstractConfigSchema
+ * @uses \BrightNucleus\Config\Config
+ * @uses \BrightNucleus\Config\ConfigSchema
+ * @uses \BrightNucleus\Config\Loader
+ * @uses \BrightNucleus\Config\Loader\AbstractLoader
+ * @uses \BrightNucleus\Config\Loader\JSONLoader
+ * @uses \BrightNucleus\Config\Loader\LoaderFactory
+ * @uses \BrightNucleus\Config\Loader\PHPLoader
+ * @uses \BrightNucleus\Config\Message
  */
 class ConfigTest extends TestCase
 {
