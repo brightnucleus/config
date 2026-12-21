@@ -303,7 +303,18 @@ the resolved configuration. Returning `false` from `isValid()` causes
 
 ### Custom Implementations
 
-> TODO
+Config uses the native `ArrayObject` serialization format. Existing stored
+objects need no conversion. If you implement `ConfigInterface` or override
+serialization in a subclass, use the signatures introduced in v0.5.1.
+
+```php
+public function __serialize(): array;
+public function __unserialize(array $data): void;
+```
+
+On PHP 8.0, add these return types to untyped overrides before upgrading
+from v0.5.0. PHP 8.1 and later retain the inherited methods, so existing
+subclasses using `#[\ReturnTypeWillChange]` continue to work.
 
 ## Contributing
 

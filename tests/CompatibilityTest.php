@@ -31,6 +31,45 @@ final class CompatibilityTest extends TestCase
         self::assertSame('example', $restored->getKey('db:app.name'));
     }
 
+    public function testSerializationCanBeOverriddenByExistingSubclasses(): void
+    {
+        if (PHP_VERSION_ID < 80100) {
+            $config = new class (['key' => 'value']) extends Config {
+                public function __serialize(): array
+                {
+                    return parent::__serialize();
+                }
+
+                public function __unserialize(array $data): void
+                {
+                    parent::__unserialize($data);
+                }
+            };
+        } else {
+            // PHP 8.1+ allows overrides without ArrayObject's tentative return types.
+            $config = new class (['key' => 'value']) extends Config {
+                #[\ReturnTypeWillChange]
+                public function __serialize()
+                {
+                    return parent::__serialize();
+                }
+
+                #[\ReturnTypeWillChange]
+                public function __unserialize(array $data)
+                {
+                    parent::__unserialize($data);
+                }
+            };
+        }
+
+        // Anonymous classes cannot be serialized directly. Round-trip their data.
+        $data = serialize($config->__serialize());
+        $copy = clone $config;
+        $copy['key'] = 'changed';
+        $copy->__unserialize(unserialize($data));
+        self::assertSame('value', $copy->getKey('key'));
+    }
+
     public function testLiteralPunctuationDoesNotOverrideNestedPaths(): void
     {
         $values = [

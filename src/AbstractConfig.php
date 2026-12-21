@@ -25,6 +25,7 @@ use Exception;
  */
 abstract class AbstractConfig extends ArrayObject implements ConfigInterface
 {
+    use ConfigSerialization;
 
     /**
      * Array of strings that are used as delimiters to parse configuration keys.
@@ -53,17 +54,6 @@ abstract class AbstractConfig extends ArrayObject implements ConfigInterface
         if (null !== $delimiter) {
             $this->delimiter = (array)$delimiter;
         }
-    }
-
-    // PHP 8.0's ArrayObject lacks the return types required by ConfigInterface.
-    public function __serialize(): array
-    {
-        return parent::__serialize();
-    }
-
-    public function __unserialize(array $data): void
-    {
-        parent::__unserialize($data);
     }
 
     /**

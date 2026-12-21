@@ -5,6 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 ### Fixed
 - Load on PHP 8.0 and preserve the native ArrayObject serialization format.
+- Keep existing serialization overrides without return types working on PHP 8.1 and later.
 - Keep translated errors when available and throw the documented exceptions without gettext.
 - Recognize PHP and JSON paths without mbstring and reject missing extensions without a warning.
 - Restore output buffers on loader failures and skip null paths during merges.

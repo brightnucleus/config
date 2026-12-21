@@ -1,4 +1,3 @@
-["PHPCS","src/AbstractConfig.php","PSR12.Classes.OpeningBraceSpace.Found","ERROR","021fb596db81e6d0","Opening brace must not be followed by a blank line"]
 ["PHPCS","src/AbstractConfig.php","PSR12.Files.FileHeader.SpacingAfterTagBlock","ERROR","fe5bcb54c56e0b9f","Header blocks must be separated by a single blank line"]
 ["PHPCS","src/AbstractConfigSchema.php","PSR12.Classes.OpeningBraceSpace.Found","ERROR","021fb596db81e6d0","Opening brace must not be followed by a blank line"]
 ["PHPCS","src/AbstractConfigSchema.php","PSR12.Files.FileHeader.SpacingAfterTagBlock","ERROR","fe5bcb54c56e0b9f","Header blocks must be separated by a single blank line"]
